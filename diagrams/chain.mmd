@@ -1,0 +1,9 @@
+flowchart TD
+ A["Untrusted web content"] --> B["V8 memory-safety flaw<br/>CVE-2026-85046 / CVE-2026-87491"]
+ B --> C["Renderer process context"]
+ C --> D["Browser sandbox / broker boundary"]
+ D --> E["Windows local privilege boundary<br/>CVE-2026-85880"]
+ E --> F["Defensive validation: patch state, telemetry, regression tests"]
+ G["Evidence labels: documented / inference / not reproduced"] -.-> B
+ G -.-> D
+ G -.-> E
