@@ -1,37 +1,52 @@
+Bro, copy this entire text and paste it into `evidence/validation_results.txt`, replacing everything currently there.
+
+# Validation Results
+
 Validation performed in the preparation environment.
-Detection script exit code: 0
-{
-  "events_reviewed": 3,
-  "alerts": [
-    {
-      "severity": "medium",
-      "rule": "Browser spawned command/script utility",
-      "image": "powershell.exe",
-      "parent_image": "chrome.exe",
-      "timestamp": "2026-12-11T10:01:00Z",
-      "note": "Heuristic only; validate user intent, signature, path and surrounding telemetry."
-    }
-  ]
-}
 
-Unit test exit code: 0
+1. Detection Script
 
-Spreadsheet runtime warmup failed during python startup
-Traceback (most recent call last):
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
-artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
-test_flags_browser_shell_child (test_analyzer.AnalyzerTests.test_flags_browser_shell_child) ... ok
-test_ignores_normal_child (test_analyzer.AnalyzerTests.test_ignores_normal_child) ... ok
+Command:\
+python scripts/analyze_sysmon.py evidence/sample_sysmon.jsonl
 
-----------------------------------------------------------------------
-Ran 2 tests in 0.000s
+Exit code: 0
 
-OK
+Events reviewed: 3\
+Alerts generated: 1
 
-These tests validate only the offline analyzer against synthetic data; they do not reproduce a CVE.
+Detection result:
+
+- Severity: Medium
+- Rule: Browser spawned command/script utility
+- Image: powershell.exe
+- Parent image: chrome.exe
+- Timestamp: 2026-12-11T10:01:00Z
+
+2. Unit Tests
+
+Command:\
+python -m unittest discover -s tests -v
+
+Exit code: 0
+
+Test results:
+
+- test_flags_browser_shell_child: PASS
+- test_ignores_normal_child: PASS
+
+Total tests: 2\
+Result: OK
+
+3. Evidence Limitations
+
+The analyzer was tested using synthetic Sysmon-like event data.
+
+These results confirm that the offline detection logic runs against the supplied sample data. They do not demonstrate a real attack, reproduce any CVE, or confirm that a system was compromised.
+
+### **After pasting**
+
+1. Save the file.
+2. Commit changes on GitHub with message: `Clean validation results`.
+3. Send me a screenshot of the updated file.
+
+This version removes the unrelated traceback and accurately describes what was tested.
